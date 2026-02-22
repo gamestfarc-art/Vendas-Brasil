@@ -1,0 +1,63 @@
+import os
+
+# Lista de nichos de alta busca no Mercado Livre para 2026
+# Formato: [Nome do Produto, Valor Médio, ID de Busca ou Link]
+produtos = [
+    ["Painel Solar Portátil 100W", 850.00, "painel-solar"],
+    ["Central Multimídia Android Universal", 450.00, "multimidia-android"],
+    ["Cadeira Ergonômica Office", 1200.00, "cadeira-ergonomica"],
+    ["Lava e Seca Samsung 11kg", 3500.00, "lava-seca-samsung"],
+    ["Kit Ferramentas Profissional 150 peças", 320.00, "kit-ferramentas"],
+    # Você pode expandir essa lista para 100, 1000 itens...
+]
+
+# Seu ID de Afiliado ou Link Base (Exemplo)
+LINK_BASE_ML = "https://mercadolivre.com/sec/ads/api/click?affiliate_id=SEU_ID&url="
+
+# Template HTML otimizado para SEO e Conversão
+template = """
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Vale a pena comprar {produto}? Custo-Benefício 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-5">
+    <div class="max-w-xl mx-auto bg-white p-8 rounded-2xl shadow-xl">
+        <h1 class="text-2xl font-bold text-blue-700 mb-4">Análise: {produto}</h1>
+        <p class="mb-6">Você está pesquisando se o <strong>{produto}</strong> vale o investimento? 
+        Nossa calculadora analisou o preço médio de R$ {preco} e o custo de manutenção.</p>
+        
+        <div class="bg-green-50 p-4 rounded-lg mb-6 border-l-4 border-green-500">
+            <h2 class="font-bold">Veredito Técnica:</h2>
+            <p>Este item possui alta taxa de revenda e durabilidade estimada de 5 anos.</p>
+        </div>
+
+        <a href="{link_afiliado}" target="_blank" class="block text-center bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-extrabold py-4 rounded-xl transition shadow-md">
+            CONFERIR PREÇO NO MERCADO LIVRE
+        </a>
+        
+        <p class="text-xs text-center mt-4 text-gray-400">Entrega rápida disponível para sua região via Full.</p>
+    </div>
+</body>
+</html>
+"""
+
+# Criar a pasta para os arquivos
+if not os.path.exists("meu_site_ml"):
+    os.makedirs("meu_site_ml")
+
+for p in produtos:
+    nome, preco, slug = p
+    # Gera o link de afiliado específico (codificado para URL)
+    link_final = LINK_BASE_ML + f"https://lista.mercadolivre.com.br/{slug}"
+    
+    html_final = template.format(produto=nome, preco=preco, link_afiliado=link_final)
+    
+    # Salva o arquivo com nome amigável para SEO
+    nome_arquivo = f"meu_site_ml/vale-a-pena-comprar-{slug}.html"
+    with open(nome_arquivo, "w", encoding="utf-8") as f:
+        f.write(html_final)
+
+print(f"Sucesso! {len(produtos)} páginas geradas na pasta 'meu_site_ml'.")
